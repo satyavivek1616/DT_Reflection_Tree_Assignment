@@ -1,0 +1,178 @@
+{
+  "nodes": [
+
+    { "id": "START", "type": "start", "text": "Good evening. Let’s reflect on your day.", "target": "A1_Q1" },
+
+ 
+
+    {
+      "id": "A1_Q1",
+      "type": "question",
+      "text": "A meeting didn’t go well. What felt closest to the reason?",
+      "options": [
+        { "text": "I hadn’t prepared clearly enough.", "target": "A1_Q2", "signal": "axis1:internal" },
+        { "text": "There’s too much going on in the company.", "target": "A1_Q2", "signal": "axis1:external" },
+        { "text": "Things went off-track unpredictably.", "target": "A1_Q2", "signal": "axis1:external" }
+      ]
+    },
+
+    {
+      "id": "A1_Q2",
+      "type": "question",
+      "text": "You worked with something new. What made it difficult?",
+      "options": [
+        { "text": "My focus wasn’t strong.", "target": "A1_Q3", "signal": "axis1:internal" },
+        { "text": "Instructions weren’t clear.", "target": "A1_Q3", "signal": "axis1:external" },
+        { "text": "Others were faster and I felt pressure.", "target": "A1_Q3", "signal": "axis1:external" },
+        { "text": "I took longer to adapt.", "target": "A1_Q3", "signal": "axis1:internal" }
+      ]
+    },
+
+    {
+      "id": "A1_Q3",
+      "type": "question",
+      "text": "There was a moment of confusion. Why?",
+      "options": [
+        { "text": "I wasn’t confident in my decision.", "target": "A1_Q4", "signal": "axis1:internal" },
+        { "text": "Workflow felt unclear.", "target": "A1_Q4", "signal": "axis1:external" },
+        { "text": "Others weren’t aligned.", "target": "A1_Q4", "signal": "axis1:external" },
+        { "text": "I was mentally drained.", "target": "A1_Q4", "signal": "axis1:internal" }
+      ]
+    },
+
+    {
+      "id": "A1_Q4",
+      "type": "question",
+      "text": "Some parts of the day still went okay. Why?",
+      "options": [
+        { "text": "I planned things well.", "target": "A1_DECISION", "signal": "axis1:internal" },
+        { "text": "People were aligned.", "target": "A1_DECISION", "signal": "axis1:external" },
+        { "text": "I handled things calmly.", "target": "A1_DECISION", "signal": "axis1:internal" },
+        { "text": "Things just worked out.", "target": "A1_DECISION", "signal": "axis1:external" }
+      ]
+    },
+
+
+
+    {
+      "id": "A1_DECISION",
+      "type": "decision",
+      "conditions": [
+        { "if": "axis1_internal >= axis1_external", "target": "A1_REFLECT_INT" },
+        { "if": "axis1_internal < axis1_external", "target": "A1_REFLECT_EXT" }
+      ]
+    },
+
+    {
+      "id": "A1_REFLECT_INT",
+      "type": "reflection",
+      "text": "You noticed your role in how things played out. That awareness is where agency begins.",
+      "target": "A2_Q5"
+    },
+
+    {
+      "id": "A1_REFLECT_EXT",
+      "type": "reflection",
+      "text": "A lot today felt driven by external factors. Even then, there were small decisions that were still yours.",
+      "target": "A2_Q6"
+    },
+
+    
+
+    {
+      "id": "A2_Q5",
+      "type": "question",
+      "text": "You handled repetitive work. What did it feel like?",
+      "options": [
+        { "text": "It’s part of building consistency.", "target": "A2_Q7", "signal": "axis2:contribution" },
+        { "text": "There should be a better way.", "target": "A2_Q7", "signal": "axis2:entitlement" },
+        { "text": "It drained my interest.", "target": "A2_Q7", "signal": "axis2:entitlement" }
+      ]
+    },
+
+    {
+      "id": "A2_Q6",
+      "type": "question",
+      "text": "A teammate asked for help when you were busy.",
+      "options": [
+        { "text": "I still tried to help.", "target": "A2_Q7", "signal": "axis2:contribution" },
+        { "text": "They should consider my workload.", "target": "A2_Q7", "signal": "axis2:entitlement" },
+        { "text": "Helping each other matters.", "target": "A2_Q7", "signal": "axis2:contribution" },
+        { "text": "I stuck to my plan.", "target": "A2_Q7", "signal": "axis2:entitlement" }
+      ]
+    },
+
+    {
+      "id": "A2_Q7",
+      "type": "question",
+      "text": "You received feedback. How did it land?",
+      "options": [
+        { "text": "It felt too critical.", "target": "A2_DECISION", "signal": "axis2:entitlement" },
+        { "text": "It was useful input.", "target": "A2_DECISION", "signal": "axis2:contribution" },
+        { "text": "It helps improve the system.", "target": "A2_DECISION", "signal": "axis2:contribution" }
+      ]
+    },
+
+    {
+      "id": "A2_DECISION",
+      "type": "decision",
+      "conditions": [
+        { "if": "axis2_contribution >= axis2_entitlement", "target": "A3_Q9" },
+        { "if": "axis2_contribution < axis2_entitlement", "target": "A3_Q8" }
+      ]
+    },
+
+    
+
+    {
+      "id": "A3_Q8",
+      "type": "question",
+      "text": "A company-wide goal was shared. What stood out?",
+      "options": [
+        { "text": "Curious about improvements.", "target": "A3_Q10", "signal": "axis3:altrocentric" },
+        { "text": "Concerned about workload.", "target": "A3_Q10", "signal": "axis3:self-centric" },
+        { "text": "Might increase pressure.", "target": "A3_Q10", "signal": "axis3:self-centric" },
+        { "text": "Important for the company.", "target": "A3_Q10", "signal": "axis3:altrocentric" }
+      ]
+    },
+
+    {
+      "id": "A3_Q9",
+      "type": "question",
+      "text": "A mistake was found in a project.",
+      "options": [
+        { "text": "It affects our reputation.", "target": "A3_Q10", "signal": "axis3:altrocentric" },
+        { "text": "Someone should’ve been careful.", "target": "A3_Q10", "signal": "axis3:self-centric" },
+        { "text": "Focus on fixing it.", "target": "A3_Q10", "signal": "axis3:altrocentric" },
+        { "text": "I wasn’t responsible.", "target": "A3_Q10", "signal": "axis3:self-centric" }
+      ]
+    },
+
+    {
+      "id": "A3_Q10",
+      "type": "question",
+      "text": "End of the day, how do you feel?",
+      "options": [
+        { "text": "Tired from workload.", "target": "SUMMARY", "signal": "axis3:self-centric" },
+        { "text": "Relieved it’s done.", "target": "SUMMARY", "signal": "axis3:self-centric" },
+        { "text": "Satisfied with contribution.", "target": "SUMMARY", "signal": "axis3:altrocentric" },
+        { "text": "Happy with discussions.", "target": "SUMMARY", "signal": "axis3:altrocentric" }
+      ]
+    },
+
+
+    {
+      "id": "SUMMARY",
+      "type": "summary",
+      "text": "",
+      "target": "END"
+    },
+
+    {
+      "id": "END",
+      "type": "end",
+      "text": "See you tomorrow."
+    }
+
+  ]
+}
